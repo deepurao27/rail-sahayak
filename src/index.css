@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #060b18;
+    --bg-surface: #0a142c;
+    --bg-elevated: #101e40;
+    --border-subtle: rgba(59, 130, 246, 0.15);
+    --border-bright: rgba(59, 130, 246, 0.4);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #f1f5f9;
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Sleek Railway scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060b18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d3674;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(10, 20, 44, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+.glass-panel-glow {
+  background: rgba(10, 20, 44, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.2);
+}
+
+.glass-card {
+  background: rgba(14, 28, 62, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(96, 165, 250, 0.12);
+  transition: all 0.25s ease-in-out;
+}
+.glass-card:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Railway grid lines background pattern */
+.rail-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Dark Theme Leaflet Customization */
+.dark-leaflet-map .leaflet-tile {
+  filter: brightness(0.65) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+.leaflet-container {
+  background: #060b18 !important;
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(10, 20, 44, 0.95) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(10, 20, 44, 0.95) !important;
+}
+
+/* Glowing text */
+.text-glow-blue {
+  text-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+}
+
+/* Keyframes */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6s ease-in-out 2s infinite;
+}
